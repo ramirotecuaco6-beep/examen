@@ -1,18 +1,15 @@
 import { useState, useEffect } from "react";
-import NotaForm  from "./Components/NotaForm";
+import NotaForm from "./Components/NotaForm";
 import NotaList from "./Components/NotaList";
 
 function App() {
-  // Estados
-  const [notes, setNotes] = useState([]);
+  // Estado inicial que revisa si hay notas guardadas en localStorage
+  const [notes, setNotes] = useState(() => {
+    const storedNotes = localStorage.getItem("notes");
+    return storedNotes ? JSON.parse(storedNotes) : [];
+  });
 
-  // Cargar notas guardadas en localStorage al inicio
-  useEffect(() => {
-    const storedNotes = JSON.parse(localStorage.getItem("notes")) || [];
-    setNotes(storedNotes);
-  }, []);
-
-  // Guardar notas en localStorage 
+  // Guardar notas en localStorage cada vez que cambien
   useEffect(() => {
     localStorage.setItem("notes", JSON.stringify(notes));
   }, [notes]);
